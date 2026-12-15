@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЖК «Portland» — Курорт с постоянной пропиской</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Montserrat & Manrope (только шрифты без засечек) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#E85D04',
+                            amber: '#F48C06',
+                            terracotta: '#DC2F02',
+                            peach: '#FFF8F0',
+                            sand: '#FDF2E9',
+                            warmGray: '#F5ECE3',
+                            graphite: '#1E1B18',
+                            graphiteLight: '#2B2622',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Montserrat"', 'sans-serif'],
+                        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'warm': '0 20px 45px -15px rgba(232, 93, 4, 0.16)',
+                        'card': '0 10px 30px -10px rgba(30, 27, 24, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF8F0;
+            color: #1E1B18;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(
+                105deg,
+                rgba(30, 27, 24, 0.90) 0%,
+                rgba(30, 27, 24, 0.68) 48%,
+                rgba(232, 93, 4, 0.25) 100%
+            );
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.08); }
+        }
+        .festive-glow {
+            position: absolute;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(244, 140, 6, 0.35) 0%, rgba(232, 93, 4, 0) 70%);
+            animation: pulseGlow 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1E1B18;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E85D04;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-orange selection:text-white">
+
+    <!-- ==================== 1. ШАПКА ЛЕНДИНГА (STICKY HEADER) ==================== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-brand-graphite/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Логотип компании слева (логотип портленд.png) -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="bg-white px-3.5 py-2 rounded-xl shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
+                        <img 
+                            src="логотип портленд.png" 
+                            onerror="this.style.display='none'; document.getElementById('logoFallbackHeader').classList.remove('hidden');"
+                            alt="Логотип ПОРТЛЕНД" 
+                            class="h-6 sm:h-7 w-auto object-contain"
+                        >
+                        <span id="logoFallbackHeader" class="hidden font-display font-black text-lg tracking-widest text-brand-orange uppercase">ПОРТЛЕНД</span>
+                    </div>
+                    <span class="hidden md:block text-[11px] font-semibold text-white/75 leading-tight max-w-[125px]">
+                        жилой комплекс бизнес-класса
+                    </span>
+                </a>
+
+                <!-- Якорная навигация (Десктоп) -->
+                <nav class="hidden xl:flex items-center gap-7 text-sm font-semibold text-white/85">
+                    <a href="#about" class="hover:text-brand-amber transition-colors">О комплексе</a>
+                    <a href="#features" class="hover:text-brand-amber transition-colors">Преимущества</a>
+                    <a href="#apartments" class="hover:text-brand-amber transition-colors">Планировки</a>
+                    <a href="#posters" class="hover:text-brand-amber transition-colors">Рекламная кампания</a>
+                    <a href="#office" class="hover:text-brand-amber transition-colors">Офис продаж</a>
+                </nav>
+
+                <!-- Правая часть: Бейдж, телефон, кнопка -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <span class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-brand-orange/20 text-brand-amber border border-brand-orange/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-amber animate-ping"></span>
+                        Старт 1-й очереди
+                    </span>
+
+                    <a href="tel:+74957804512" class="hidden sm:block text-sm font-bold text-white hover:text-brand-amber transition-colors">
+                        +7 (495) 780-45-12
+                    </a>
+
+                    <button onclick="openCallbackModal('Заказать звонок')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white text-xs sm:text-sm font-bold shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer">
+                        Заказать звонок
+                    </button>
+
+                    <!-- Кнопка мобильного меню -->
+                    <button id="mobileMenuBtn" aria-label="Открыть меню" class="xl:hidden p-2 rounded-xl text-white hover:bg-white/10 transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobileMenu" class="hidden xl:hidden bg-brand-graphite border-t border-white/10 px-4 pt-3 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-base font-semibold text-white/90 hover:text-brand-amber mobile-link">О комплексе</a>
+            <a href="#features" class="block py-2 text-base font-semibold text-white/90 hover:text-brand-amber mobile-link">10 преимуществ</a>
+            <a href="#apartments" class="block py-2 text-base font-semibold text-white/90 hover:text-brand-amber mobile-link">Планировки</a>
+            <a href="#posters" class="block py-2 text-base font-semibold text-white/90 hover:text-brand-amber mobile-link">Рекламная кампания</a>
+            <a href="#office" class="block py-2 text-base font-semibold text-white/90 hover:text-brand-amber mobile-link">Офис продаж</a>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                <a href="tel:+74957804512" class="text-base font-bold text-brand-amber">+7 (495) 780-45-12</a>
+                <span class="text-xs text-white/60">Ежедневно 09:00–21:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-brand-graphite">
+        <!-- Фоновое фото новостроек ЖК «Portland» (портленд жк.webp) -->
+        <img 
+            src="портленд жк.webp" 
+            onerror="this.src='https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=85'"
+            alt="ЖК бизнес-класса Portland на берегу Москвы-реки" 
+            class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+        <!-- Тёплый градиент -->
+        <div class="absolute inset-0 hero-gradient"></div>
+
+        <!-- Деликатные тёплые новогодние блики -->
+        <div class="festive-glow w-72 h-72 top-24 right-12"></div>
+        <div class="festive-glow w-96 h-96 bottom-16 left-1/3" style="animation-delay: 2.5s;"></div>
+
+        <!-- Основной контент Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-10">
+            <div class="max-w-3xl">
+                <!-- Новогодний бейдж -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-brand-amber/40 text-brand-peach text-xs sm:text-sm font-semibold mb-6">
+                    <svg class="w-4 h-4 text-brand-amber shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span>Старт продаж первой очереди • Новый год в новом доме</span>
+                </div>
+
+                <!-- Заголовок без засечек -->
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mb-5">
+                    ЖК бизнес-класса <span class="text-brand-amber">«Portland»</span>
+                </h1>
+
+                <!-- Главный слоган без засечек -->
+                <p class="font-display text-xl sm:text-3xl lg:text-4xl text-brand-peach font-bold mb-6 border-l-4 border-brand-orange pl-4 sm:pl-5 tracking-tight">
+                    «Portland. Курорт с постоянной пропиской.»
+                </p>
+
+                <!-- Тёплый подзаголовок -->
+                <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl mb-9 font-normal">
+                    В преддверии Нового года мы открываем продажи первой очереди квартала на первой береговой линии Москвы-реки. Место, где утренний кофе пахнет речным бризом, а отпуск не заканчивается с последним рейсом домой.
+                </p>
+
+                <!-- Кнопки действия -->
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#apartments" class="px-7 py-4 rounded-2xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-sm sm:text-base shadow-xl shadow-brand-orange/35 transition-all hover:-translate-y-0.5">
+                        Выбрать квартиру
+                    </a>
+                    <a href="#about" class="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/25 font-bold text-sm sm:text-base transition-all">
+                        Узнать о проекте
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Строка ключевых цифр внизу первого экрана -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 rounded-2xl bg-brand-graphite/80 backdrop-blur-md border border-white/15">
+                <div class="border-r border-white/10 pr-3">
+                    <p class="text-xs uppercase tracking-wider text-brand-amber font-bold">Формат</p>
+                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">Бизнес-класс у воды</p>
+                </div>
+                <div class="lg:border-r border-white/10 pr-3">
+                    <p class="text-xs uppercase tracking-wider text-brand-amber font-bold">Видовые качества</p>
+                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">95% квартир с видом на реку</p>
+                </div>
+                <div class="border-r border-white/10 pr-3">
+                    <p class="text-xs uppercase tracking-wider text-brand-amber font-bold">Инфраструктура</p>
+                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">Своя марина и набережная</p>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-wider text-brand-amber font-bold">Предложение</p>
+                    <p class="text-sm sm:text-base font-bold text-white mt-0.5">Старт продаж 1-й очереди</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. О ПРОЕКТЕ И АРХИТЕКТУРЕ ==================== -->
+    <section id="about" class="py-20 lg:py-28 bg-brand-peach">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Левая колонка: Тёплый эмоциональный текст -->
+                <div class="lg:col-span-6 reveal">
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange mb-3">
+                        Концепция проекта
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-graphite leading-tight mb-6 tracking-tight">
+                        Курорт у Москвы-реки, куда всегда возвращаешься домой
+                    </h2>
+                    <div class="space-y-4 text-brand-graphite/80 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Мы привыкли откладывать ощущение настоящего отдыха до следующего отпуска: считать дни до вылета, бронировать отели у воды и мечтать о неспешных прогулках вдоль причала. В <strong>«Portland»</strong> мы решили сэкономить вам время на сборы чемоданов.
+                        </p>
+                        <p>
+                            Это квартал в эстетике голландской портовой архитектуры на первой береговой линии Москвы-реки. Здесь утренняя пробежка проходит по собственной благоустроенной набережной мимо покачивающихся на волнах яхт, летом можно окунуться в понтонный бассейн прямо на воде, а зимой любоваться огнями заснеженного берега из панорамного окна гостиной.
+                        </p>
+                        <p class="font-bold text-brand-graphite">
+                            Всё для тех, кто ценит приватность, эстетику и хочет подарить себе исполнение давней мечты уже в этом Новом году.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Крупное фото набережной, аркады и башен -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative">
+                        <!-- Декоративная терракотово-оранжевая рамка со смещением -->
+                        <div class="hidden sm:block absolute -inset-3 rounded-3xl border-2 border-brand-orange/35 translate-x-3 translate-y-3 pointer-events-none"></div>
+                        
+                        <div class="relative rounded-3xl overflow-hidden shadow-warm bg-brand-graphite aspect-[4/3]">
+                            <img 
+                                src="watermarked_img_11754224850779130357.jpg" 
+                                onerror="this.src='портленд жк.webp'"
+                                alt="Набережная, кирпичная аркада и архитектура ЖК Portland" 
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                            <!-- Подпись на фото -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto bg-brand-graphite/85 backdrop-blur-md text-white px-4 py-3 rounded-2xl border border-white/10">
+                                <p class="text-xs text-brand-amber font-bold uppercase tracking-wider">Архитектурный код</p>
+                                <p class="text-sm font-medium mt-0.5">Голландская кирпичная кладка и приватный променад у воды</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 карточки ключевых параметров комплекса -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16 reveal">
+                <div class="p-6 rounded-2xl bg-white border border-brand-orange/15 shadow-card hover:border-brand-orange/40 transition">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-2">Класс недвижимости</p>
+                    <p class="font-display text-2xl font-extrabold text-brand-graphite">Бизнес-класс</p>
+                    <p class="text-sm text-brand-graphite/65 mt-1.5">Приватная территория, дизайнерские лобби и высокий сервис</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-brand-orange/15 shadow-card hover:border-brand-orange/40 transition">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-2">Архитектура</p>
+                    <p class="font-display text-2xl font-extrabold text-brand-graphite">Голландский стиль</p>
+                    <p class="text-sm text-brand-graphite/65 mt-1.5">Каскадные башни из клинкерного кирпича и сводчатая аркада</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-white border border-brand-orange/15 shadow-card hover:border-brand-orange/40 transition">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-orange mb-2">Локация</p>
+                    <p class="font-display text-2xl font-extrabold text-brand-graphite">Первая линия реки</p>
+                    <p class="text-sm text-brand-graphite/65 mt-1.5">Прямой выход к воде на живописном берегу Москвы-реки</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-gradient-to-br from-brand-orange to-brand-terracotta text-white shadow-warm">
+                    <p class="text-xs font-bold uppercase tracking-wider text-brand-peach/90 mb-2">Старт продаж</p>
+                    <p class="font-display text-2xl font-extrabold">1-я очередь</p>
+                    <p class="text-sm text-white/90 mt-1.5">Предновогодний запуск: максимальный выбор видовых лотов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. 10 КЛЮЧЕВЫХ ПРЕИМУЩЕСТВ И ИНФРАСТРУКТУРА ==================== -->
+    <section id="features" class="py-20 lg:py-28 bg-brand-sand border-y border-brand-orange/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange mb-3">
+                        Среда для жизни и отдыха
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-graphite tracking-tight">
+                        10 причин влюбиться в «Portland»
+                    </h2>
+                </div>
+
+                <!-- Фильтр категорий преимуществ -->
+                <div class="flex flex-wrap gap-2" id="featureFilters">
+                    <button onclick="filterFeatures('all')" data-cat="all" class="feature-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-orange text-white shadow-md transition cursor-pointer">
+                        Все преимущества (10)
+                    </button>
+                    <button onclick="filterFeatures('water')" data-cat="water" class="feature-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-graphite hover:bg-brand-orange/10 border border-brand-orange/20 transition cursor-pointer">
+                        У воды
+                    </button>
+                    <button onclick="filterFeatures('arch')" data-cat="arch" class="feature-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-graphite hover:bg-brand-orange/10 border border-brand-orange/20 transition cursor-pointer">
+                        Архитектура и комфорт
+                    </button>
+                    <button onclick="filterFeatures('life')" data-cat="life" class="feature-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-graphite hover:bg-brand-orange/10 border border-brand-orange/20 transition cursor-pointer">
+                        Для жизни
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сетка всех 10 продуктовых фич -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal" id="featuresGrid">
+                
+                <!-- 1 -->
+                <div data-category="arch" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">01</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Голландская архитектура и благоустройство</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Выразительные кирпичные фасады, каскадная этажность и продуманная европейская эстетика уютных дворов без машин.</p>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div data-category="life" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">02</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Аркада с торговыми галереями, кафе и фитнес-клубом</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Всё для утреннего свежего круассана, авторского кофе, бутикового шопинга и спорта прямо на первом уровне комплекса.</p>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div data-category="water" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">03</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Роскошные аква-панорамы на Москву-реку из 95% квартир</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Видовые характеристики как главный стандарт жизни: рассветы и закаты над широкой гладью воды прямо из ваших панорамных окон.</p>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div data-category="arch" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">04</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Уникальные планировочные решения</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">От эргономичных евроформатов до редких видовых квартир с собственными открытыми террасами, угловым остеклением и мастер-спальнями.</p>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div data-category="water" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">05</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Благоустроенная пешеходная набережная с прямым выходом к воде</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Приватный многоуровневый променад с деревянными настилами, вечерней подсветкой и зонами отдыха у самой кромки воды.</p>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div data-category="arch" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">06</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Лаунж-зона и цветущие сады на крыше стилобата</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Зелёный приватный оазис с шезлонгами, перголами и панорамным обзором на реку, доступный исключительно резидентам комплекса.</p>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div data-category="life" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">07</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Свой детский сад</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Современное, светлое и безопасное образовательное пространство с собственными игровыми площадками внутри закрытого квартала.</p>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div data-category="water" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16c2 0 3-1 5-1s3 1 5 1 3-1 5-1M4 20c2 0 3-1 5-1s3 1 5 1 3-1 5-1M8 11V7a4 4 0 118 0v4"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">08</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Понтонный бассейн на набережной</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Настоящий курортный отдых прямо на воде: плавайте под открытым небом с видом на проплывающие белоснежные яхты.</p>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div data-category="water" class="feature-card p-7 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-orange/10 text-brand-orange flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2L4 14h16L12 2zm0 0v18M4 18c3 2 5 2 8 0 3 2 5 2 8 0"/></svg>
+                            </div>
+                            <span class="font-display text-2xl font-extrabold text-brand-orange/30">09</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-brand-graphite mb-2.5">Марина для катеров и яхт</h3>
+                        <p class="text-sm text-brand-graphite/75 leading-relaxed">Собственный оборудованный причал для резидентов — начинайте выходные с прогулки по акватории Москвы-реки прямо от порога дома.</p>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div data-category="life" class="feature-card md:col-span-2 lg:col-span-3 p-7 rounded-3xl bg-gradient-to-r from-brand-graphite to-brand-graphiteLight text-white shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="flex items-start sm:items-center gap-5">
+                        <div class="w-14 h-14 rounded-2xl bg-brand-orange text-white flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7h8m-8 4h8m-4 4v4m-6 0h12a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-brand-amber">Преимущество №10</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-1">Тёплый подземный паркинг</h3>
+                            <p class="text-sm text-white/75 max-w-2xl">Скоростной бесшумный лифт спускается прямо с жилого этажа: ваш автомобиль всегда в тепле, безопасности и защищён от зимней непогоды.</p>
+                        </div>
+                    </div>
+                    <a href="#apartments" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-brand-orange text-white text-sm font-bold transition shrink-0">
+                        Уточнить условия на паркинг →
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ИНТЕРАКТИВНЫЙ ПОДБОРЩИК КВАРТИР ==================== -->
+    <section id="apartments" class="py-20 lg:py-28 bg-brand-peach">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10 reveal">
+                <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange mb-3">
+                    Первая очередь продаж
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-graphite mb-4 tracking-tight">
+                    Выберите свою планировку
+                </h2>
+                <p class="text-brand-graphite/75 text-base sm:text-lg">
+                    На старте продаж доступны лучшие видовые лоты первой очереди — от уютных студий для уикендов у воды до просторных пентхаусов с террасами.
+                </p>
+            </div>
+
+            <!-- Панель фильтров квартир -->
+            <div class="p-5 sm:p-6 rounded-3xl bg-white border border-brand-orange/20 shadow-card mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 reveal">
+                <!-- Фильтр по комнатности -->
+                <div class="flex flex-wrap items-center gap-2" id="roomFilters">
+                    <button onclick="setRoomFilter('all')" data-room="all" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-orange text-white transition cursor-pointer">
+                        Все лоты
+                    </button>
+                    <button onclick="setRoomFilter('studio')" data-room="studio" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-peach text-brand-graphite hover:bg-brand-orange/15 transition cursor-pointer">
+                        Студии
+                    </button>
+                    <button onclick="setRoomFilter('1')" data-room="1" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-peach text-brand-graphite hover:bg-brand-orange/15 transition cursor-pointer">
+                        1-комнатные
+                    </button>
+                    <button onclick="setRoomFilter('2')" data-room="2" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-peach text-brand-graphite hover:bg-brand-orange/15 transition cursor-pointer">
+                        2-комнатные
+                    </button>
+                    <button onclick="setRoomFilter('3')" data-room="3" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-peach text-brand-graphite hover:bg-brand-orange/15 transition cursor-pointer">
+                        3-комнатные
+                    </button>
+                    <button onclick="setRoomFilter('penthouse')" data-room="penthouse" class="room-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-peach text-brand-graphite hover:bg-brand-orange/15 transition cursor-pointer">
+                        Пентхаусы с террасой
+                    </button>
+                </div>
+
+                <!-- Переключатель "С видом на Москву-реку" -->
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="riverViewToggle" onchange="renderApartments()" class="sr-only peer">
+                    <div class="w-12 h-6 bg-brand-warmGray rounded-full peer peer-checked:bg-brand-orange relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:w-5 after:h-5 after:rounded-full after:transition-all peer-checked:after:translate-x-6"></div>
+                    <span class="text-sm font-bold text-brand-graphite">Только с видом на Москву-реку</span>
+                </label>
+            </div>
+
+            <!-- Сетка карточек квартир -->
+            <div id="apartmentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal">
+                <!-- Карточки рендерятся через JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ГАЛЕРЕЯ РЕКЛАМНОЙ КАМПАНИИ (4 ПОСТЕРА) ==================== -->
+    <section id="posters" class="py-20 lg:py-28 bg-brand-graphite text-white relative overflow-hidden">
+        <!-- Мягкий оранжевый акцент на фоне -->
+        <div class="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full bg-brand-orange/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] rounded-full bg-brand-amber/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <span class="inline-block text-xs font-extrabold uppercase tracking-[0.2em] text-brand-amber mb-3">
+                        Рекламная кампания 1-й очереди
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+                        Атмосфера нашего курорта
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-base text-white/70 max-w-md">
+                    Нажмите на любой постер кампании, чтобы открыть его во весь экран и рассмотреть детали.
+                </p>
+            </div>
+
+            <!-- Сетка 2x2 для 4 горизонтальных постеров -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal">
+                
+                <!-- Постер 1: портленд масленица.jpg -->
+                <div onclick="openLightbox(0)" class="group cursor-pointer rounded-3xl overflow-hidden bg-brand-graphiteLight border border-white/15 hover:border-brand-orange transition-all duration-300 shadow-2xl flex flex-col">
+                    <div class="relative aspect-video w-full bg-[#FAF0E6] overflow-hidden">
+                        <img 
+                            src="портленд масленица.jpg" 
+                            onerror="this.src='https://placehold.co/1280x720/FAF0E6/E85D04?text=ПОРТЛЕНД+—+У+нас+всё+коту+масленица'"
+                            alt="Портленд — У нас всё коту масленица" 
+                            class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-5 sm:p-6 flex items-center justify-between gap-4 border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-amber">Старт продаж первой очереди</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">«У нас всё коту масленица»</h3>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-brand-orange text-xs font-bold text-white transition shrink-0">
+                            Открыть
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Постер 2: портленд крик.jpg -->
+                <div onclick="openLightbox(1)" class="group cursor-pointer rounded-3xl overflow-hidden bg-brand-graphiteLight border border-white/15 hover:border-brand-orange transition-all duration-300 shadow-2xl flex flex-col">
+                    <div class="relative aspect-video w-full bg-[#F5E6D3] overflow-hidden">
+                        <img 
+                            src="портленд крик.jpg" 
+                            onerror="this.src='https://placehold.co/1280x720/F5E6D3/E85D04?text=ПОРТЛЕНД+—+Крик+восторга'"
+                            alt="Портленд — Крик восторга" 
+                            class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-5 sm:p-6 flex items-center justify-between gap-4 border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-amber">Старт продаж первой очереди</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">«Крик восторга»</h3>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-brand-orange text-xs font-bold text-white transition shrink-0">
+                            Открыть
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Постер 3: портленд ракушка.jpg -->
+                <div onclick="openLightbox(2)" class="group cursor-pointer rounded-3xl overflow-hidden bg-brand-graphiteLight border border-white/15 hover:border-brand-orange transition-all duration-300 shadow-2xl flex flex-col">
+                    <div class="relative aspect-video w-full bg-[#F7ECE3] overflow-hidden">
+                        <img 
+                            src="портленд ракушка.jpg" 
+                            onerror="this.src='https://placehold.co/1280x720/F7ECE3/E85D04?text=ПОРТЛЕНД+—+Пора+менять+ракушку'"
+                            alt="Портленд — Пора менять ракушку" 
+                            class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-5 sm:p-6 flex items-center justify-between gap-4 border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-amber">Старт продаж первой очереди</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">«Пора менять ракушку»</h3>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-brand-orange text-xs font-bold text-white transition shrink-0">
+                            Открыть
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Постер 4: портленд шапка.jpg -->
+                <div onclick="openLightbox(3)" class="group cursor-pointer rounded-3xl overflow-hidden bg-brand-graphiteLight border border-white/15 hover:border-brand-orange transition-all duration-300 shadow-2xl flex flex-col">
+                    <div class="relative aspect-video w-full bg-[#F5EAE2] overflow-hidden">
+                        <img 
+                            src="портленд шапка.jpg" 
+                            onerror="this.src='https://placehold.co/1280x720/F5EAE2/E85D04?text=ПОРТЛЕНД+—+На+любой+вкус'"
+                            alt="Портленд — На любой вкус" 
+                            class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                        >
+                    </div>
+                    <div class="p-5 sm:p-6 flex items-center justify-between gap-4 border-t border-white/10">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-amber">Старт продаж первой очереди</span>
+                            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-0.5">«На любой вкус»</h3>
+                        </div>
+                        <span class="px-3.5 py-2 rounded-xl bg-white/10 group-hover:bg-brand-orange text-xs font-bold text-white transition shrink-0">
+                            Открыть
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. ФИНАЛЬНЫЙ БЛОК (CTA) И ОФИС ПРОДАЖ ==================== -->
+    <section id="office" class="py-20 lg:py-28 bg-brand-peach">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Финальный баннер-призыв с интеграцией слогана -->
+            <div class="rounded-3xl bg-gradient-to-r from-brand-orange via-brand-terracotta to-brand-graphite p-8 sm:p-12 lg:p-16 text-white shadow-warm mb-16 reveal relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold uppercase tracking-wider mb-5">
+                        Открытие продаж первой очереди
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold leading-tight mb-4 tracking-tight">
+                        «Portland. Курорт с постоянной пропиской.»
+                    </h2>
+                    <p class="text-white/90 text-base sm:text-lg leading-relaxed mb-8">
+                        Приглашаем вас в наш уютный офис продаж на набережной — угостим ароматным зимним чаем, покажем архитектурный макет первой очереди и поможем выбрать квартиру с лучшим видом на воду.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#bookingForm" class="px-7 py-4 rounded-2xl bg-white text-brand-graphite hover:bg-brand-peach font-bold text-sm sm:text-base shadow-lg transition">
+                            Записаться на встречу
+                        </a>
+                        <a href="tel:+74957804512" class="px-7 py-4 rounded-2xl bg-brand-graphite/40 hover:bg-brand-graphite/60 border border-white/30 text-white font-bold text-sm sm:text-base transition">
+                            Позвонить: +7 (495) 780-45-12
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Двухколоночный блок: Форма записи + Контакты и стилизованная схема проезда -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch reveal">
+                
+                <!-- Левая колонка: Рабочая форма записи -->
+                <div id="bookingForm" class="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-white border border-brand-orange/20 shadow-card flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange">Персональная консультация</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-graphite mt-2 mb-3 tracking-tight">
+                            Запишитесь на просмотр или онлайн-презентацию
+                        </h3>
+                        <p class="text-sm text-brand-graphite/70 mb-7">
+                            Персональный менеджер подготовит подборку планировок 1-й очереди под ваш запрос и свяжется в удобное время.
+                        </p>
+
+                        <form onsubmit="handleMainFormSubmit(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-brand-graphite/70 mb-1.5">Ваше имя</label>
+                                <input type="text" required placeholder="Александр" class="w-full px-4 py-3.5 rounded-xl bg-brand-peach border border-brand-orange/20 focus:border-brand-orange focus:outline-none text-brand-graphite placeholder-brand-graphite/40">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-brand-graphite/70 mb-1.5">Телефон</label>
+                                <input type="tel" required placeholder="+7 (999) 123-45-67" class="w-full px-4 py-3.5 rounded-xl bg-brand-peach border border-brand-orange/20 focus:border-brand-orange focus:outline-none text-brand-graphite placeholder-brand-graphite/40">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-brand-graphite/70 mb-2">Формат встречи</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="visitType" value="Визит в офис продаж на набережной" checked class="peer sr-only">
+                                        <div class="p-3.5 rounded-xl border border-brand-orange/25 bg-brand-peach peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange text-center text-xs sm:text-sm font-bold transition">
+                                            В офисе продаж
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="visitType" value="Онлайн-презентация по видеосвязи" class="peer sr-only">
+                                        <div class="p-3.5 rounded-xl border border-brand-orange/25 bg-brand-peach peer-checked:bg-brand-orange peer-checked:text-white peer-checked:border-brand-orange text-center text-xs sm:text-sm font-bold transition">
+                                            Онлайн-экскурсия
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-base shadow-lg shadow-brand-orange/30 transition-all hover:-translate-y-0.5 mt-2 cursor-pointer">
+                                Записаться на консультацию
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="text-[11px] text-brand-graphite/50 mt-5 leading-relaxed">
+                        Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности и обработкой персональных данных.
+                    </p>
+                </div>
+
+                <!-- Правая колонка: Контакты офиса продаж и стилизованная схема проезда -->
+                <div class="lg:col-span-6 p-8 sm:p-10 rounded-3xl bg-brand-sand border border-brand-orange/20 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-brand-orange">Офис продаж на набережной</span>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-graphite mt-2 mb-6 tracking-tight">
+                            Ждём вас в гости у воды
+                        </h3>
+
+                        <div class="space-y-4 mb-7">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-graphite/50">Адрес</p>
+                                    <p class="text-base font-bold text-brand-graphite">Москва, Южнопортовый район, 1-я береговая линия Москвы-реки, вл. 1</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-brand-orange/15 text-brand-orange flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-graphite/50">Режим работы</p>
+                                    <p class="text-base font-bold text-brand-graphite">Ежедневно с 09:00 до 21:00 • Бесплатный гостевой паркинг у входа</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Стилизованная векторная карта расположения у воды -->
+                    <div class="relative rounded-2xl overflow-hidden border border-brand-orange/25 bg-[#EAE0D5] h-64">
+                        <svg viewBox="0 0 600 280" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="600" height="280" fill="#F3EAE0"/>
+                            <path d="M0 175 Q 160 140, 320 185 T 600 165 L 600 280 L 0 280 Z" fill="#CBDCE8"/>
+                            <path d="M0 195 Q 160 160, 320 205 T 600 185" stroke="#9BBAD1" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+                            <path d="M0 70 L 600 50" stroke="#FFFFFF" stroke-width="10" fill="none"/>
+                            <path d="M240 0 L 265 170" stroke="#FFFFFF" stroke-width="8" fill="none"/>
+                            <path d="M440 0 L 420 178" stroke="#FFFFFF" stroke-width="6" fill="none"/>
+                            <circle cx="130" cy="115" r="24" fill="#DCE5D2"/>
+                            <circle cx="510" cy="110" r="28" fill="#DCE5D2"/>
+                            <rect x="260" y="138" width="95" height="26" rx="6" fill="#E85D04"/>
+                            <text x="307" y="155" font-family="Montserrat, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" text-anchor="middle">PORTLAND</text>
+                            <circle cx="307" cy="122" r="10" fill="#1E1B18"/>
+                            <circle cx="307" cy="122" r="4" fill="#F48C06"/>
+                            <text x="140" y="235" font-family="Manrope, sans-serif" font-size="12" font-weight="700" fill="#5D7B93" letter-spacing="3">МОСКВА-РЕКА</text>
+                        </svg>
+                        <button onclick="openCallbackModal('Заказать пропуск на гостевой паркинг')" class="absolute bottom-3 right-3 px-4 py-2 rounded-xl bg-brand-graphite/90 hover:bg-brand-orange text-white text-xs font-bold shadow-md transition cursor-pointer">
+                            Заказать пропуск на авто
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. ПОДВАЛ ЛЕНДИНГА (FOOTER) ==================== -->
+    <footer class="bg-brand-graphite text-white/80 border-t border-white/10 pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row justify-between gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Логотип (логотип портленд.png) и слоган -->
+                <div class="max-w-sm">
+                    <a href="#" class="inline-flex items-center bg-white px-4 py-2.5 rounded-xl shadow-md mb-5">
+                        <img 
+                            src="логотип портленд.png" 
+                            onerror="this.style.display='none'; document.getElementById('logoFallbackFooter').classList.remove('hidden');"
+                            alt="Логотип ПОРТЛЕНД" 
+                            class="h-7 w-auto object-contain"
+                        >
+                        <span id="logoFallbackFooter" class="hidden font-display font-black text-xl tracking-widest text-brand-orange uppercase">ПОРТЛЕНД</span>
+                    </a>
+                    <p class="font-display font-bold text-brand-amber text-lg mb-2">
+                        «Portland. Курорт с постоянной пропиской.»
+                    </p>
+                    <p class="text-xs text-white/60 leading-relaxed">
+                        Открытие продаж первой очереди жилого комплекса бизнес-класса на первой береговой линии Москвы-реки.
+                    </p>
+                </div>
+
+                <!-- Якорная навигация -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+                    <div class="space-y-2.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-amber">О проекте</p>
+                        <a href="#about" class="block hover:text-white transition">Концепция</a>
+                        <a href="#features" class="block hover:text-white transition">10 преимуществ</a>
+                        <a href="#posters" class="block hover:text-white transition">Рекламная кампания</a>
+                    </div>
+                    <div class="space-y-2.5">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-amber">Покупателям</p>
+                        <a href="#apartments" class="block hover:text-white transition">Выбор планировки</a>
+                        <a href="#office" class="block hover:text-white transition">Офис продаж</a>
+                        <button onclick="openDocsModal()" class="block text-left hover:text-white transition cursor-pointer">Проектная декларация</button>
+                    </div>
+                    <div class="space-y-2.5 col-span-2 sm:col-span-1">
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-brand-amber">Отдел продаж</p>
+                        <a href="tel:+74957804512" class="block font-bold text-white hover:text-brand-amber transition">+7 (495) 780-45-12</a>
+                        <p class="text-xs text-white/60">Ежедневно 09:00–21:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Юридическая информация -->
+            <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/45">
+                <p>© 2025–2026 ЖК «Portland». Застройщик ООО «СЗ Портленд Девелопмент». Все права защищены.</p>
+                <p>Любая информация, представленная на данном сайте, носит исключительно информационный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ЗАКАЗ ЗВОНКА / БРОНЬ ==================== -->
+    <div id="callbackModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-graphite/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-white p-7 sm:p-8 shadow-2xl border border-brand-orange/20">
+            <button onclick="closeCallbackModal()" aria-label="Закрыть окно" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-peach hover:bg-brand-orange hover:text-white flex items-center justify-center text-brand-graphite transition cursor-pointer">
+                ✕
+            </button>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">ЖК «Portland» • 1-я очередь</span>
+            <h3 id="modalTitle" class="font-display text-2xl sm:text-3xl font-extrabold text-brand-graphite mt-1 mb-2 tracking-tight">
+                Заказать обратный звонок
+            </h3>
+            <p id="modalSubtitle" class="text-sm text-brand-graphite/70 mb-6">
+                Оставьте контакты — мы перезвоним в течение 5 минут и расскажем о стартовых условиях.
+            </p>
+
+            <form onsubmit="handleModalFormSubmit(event)" class="space-y-4">
+                <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-3.5 rounded-xl bg-brand-peach border border-brand-orange/20 focus:border-brand-orange focus:outline-none text-brand-graphite">
+                <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3.5 rounded-xl bg-brand-peach border border-brand-orange/20 focus:border-brand-orange focus:outline-none text-brand-graphite">
+                <button type="submit" class="w-full py-4 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-orange/30 transition cursor-pointer">
+                    Жду звонка
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: УВЕДОМЛЕНИЕ ОБ ОТПРАВКЕ ==================== -->
+    <div id="successModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-graphite/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl border border-brand-orange/20">
+            <div class="w-16 h-16 rounded-2xl bg-brand-orange/15 text-brand-orange flex items-center justify-center mx-auto mb-5">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-brand-graphite mb-2">Заявка принята!</h3>
+            <p id="successMessage" class="text-sm sm:text-base text-brand-graphite/75 leading-relaxed mb-6">
+                Спасибо! Персональный менеджер ЖК «Portland» свяжется с вами в ближайшее время.
+            </p>
+            <button onclick="closeSuccessModal()" class="px-8 py-3 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-sm transition cursor-pointer">
+                Отлично
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ЛАЙТБОКС ДЛЯ ПОСТЕРОВ ==================== -->
+    <div id="lightboxModal" onclick="closeLightbox(event)" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md">
+        <button onclick="closeLightbox(event, true)" aria-label="Закрыть постер" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-brand-orange text-white flex items-center justify-center text-lg transition cursor-pointer z-10">
+            ✕
+        </button>
+        <div id="lightboxContent" class="max-w-4xl w-full rounded-3xl overflow-hidden bg-brand-graphiteLight border border-white/20 shadow-2xl" onclick="event.stopPropagation()">
+            <!-- Содержимое постера подставляется скриптом -->
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО: ПРОЕКТНАЯ ДЕКЛАРАЦИЯ ==================== -->
+    <div id="docsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-graphite/80 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg rounded-3xl bg-white p-7 sm:p-8 shadow-2xl border border-brand-orange/20">
+            <button onclick="closeDocsModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-brand-peach hover:bg-brand-orange hover:text-white flex items-center justify-center text-brand-graphite transition cursor-pointer">✕</button>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-brand-orange">Документация проекта</span>
+            <h3 class="font-display text-2xl font-extrabold text-brand-graphite mt-1 mb-4">Проектная декларация ЖК «Portland»</h3>
+            <div class="space-y-3 text-sm text-brand-graphite/80 bg-brand-peach p-4 rounded-2xl border border-brand-orange/15">
+                <p><strong>Застройщик:</strong> ООО «Специализированный застройщик Портленд Девелопмент»</p>
+                <p><strong>Этап реализации:</strong> Открытие продаж 1-й очереди строительства (корпуса 1–4, стилобат с аркадой, благоустроенная набережная и марина).</p>
+                <p><strong>Реализация квартир:</strong> В соответствии с Федеральным законом № 214-ФЗ с использованием счетов эскроу.</p>
+            </div>
+            <button onclick="closeDocsModal()" class="mt-6 w-full py-3 rounded-xl bg-brand-graphite text-white font-bold text-sm cursor-pointer">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- ==================== СКРИПТЫ ИНТЕРАКТИВА ==================== -->
+    <script>
+        // 1. База реалистичных квартир 1-й очереди со схемами SVG-планировок
+        const apartmentsData = [
+            {
+                id: '1-042',
+                type: 'studio',
+                title: 'Видовая студия у воды',
+                area: '31.4 м²',
+                floor: '7 / 18 этаж',
+                corpus: 'Корпус 1 • 1-я очередь',
+                riverView: true,
+                price: '14.8 млн ₽',
+                feature: 'Панорамное окно на Москву-реку',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="15" width="130" height="90" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <line x1="25" y1="55" x2="75" y2="55" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="75" y1="15" x2="75" y2="40" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="95" y1="15" x2="145" y2="15" stroke="#E85D04" stroke-width="4"/>
+                    <rect x="85" y="30" width="55" height="35" rx="4" fill="#E85D04" fill-opacity="0.12"/>
+                    <text x="50" y="38" font-size="8" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">С/У</text>
+                    <text x="112" y="51" font-size="9" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ГОСТИНАЯ 19.2 м²</text>
+                    <text x="120" y="10" font-size="7" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ВИД НА РЕКУ</text>
+                </svg>`
+            },
+            {
+                id: '2-118',
+                type: '1',
+                title: 'Евро-двухкомнатная с мастер-зоной',
+                area: '46.8 м²',
+                floor: '12 / 22 этаж',
+                corpus: 'Корпус 2 • 1-я очередь',
+                riverView: true,
+                price: '21.5 млн ₽',
+                feature: 'Кухня-гостиная 21 м² + гардеробная',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="15" width="140" height="90" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <line x1="90" y1="15" x2="90" y2="75" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="20" y1="68" x2="65" y2="68" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="30" y1="15" x2="80" y2="15" stroke="#E85D04" stroke-width="4"/>
+                    <line x1="100" y1="15" x2="150" y2="15" stroke="#E85D04" stroke-width="4"/>
+                    <text x="55" y="45" font-size="8.5" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНЯ 14.5 м²</text>
+                    <text x="125" y="55" font-size="8.5" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">КУХНЯ-ГОСТИНАЯ</text>
+                </svg>`
+            },
+            {
+                id: '3-084',
+                type: '2',
+                title: 'Двухкомнатная с угловым остеклением',
+                area: '68.5 м²',
+                floor: '15 / 24 этаж',
+                corpus: 'Корпус 3 • 1-я очередь',
+                riverView: true,
+                price: '31.9 млн ₽',
+                feature: 'Две спальни + панорама 180° на акваторию',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="15" width="150" height="90" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <line x1="65" y1="15" x2="65" y2="105" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="115" y1="15" x2="115" y2="70" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="15" y1="60" x2="65" y2="60" stroke="#1E1B18" stroke-width="2"/>
+                    <polyline points="115,15 165,15 165,65" stroke="#E85D04" stroke-width="4"/>
+                    <text x="40" y="40" font-size="7.5" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНЯ 1</text>
+                    <text x="40" y="85" font-size="7.5" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНЯ 2</text>
+                    <text x="140" y="45" font-size="8" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ГОСТИНАЯ</text>
+                </svg>`
+            },
+            {
+                id: '1-095',
+                type: '2',
+                title: 'Двухкомнатная с видом на цветущий сад',
+                area: '64.2 м²',
+                floor: '5 / 18 этаж',
+                corpus: 'Корпус 1 • 1-я очередь',
+                riverView: false,
+                price: '27.4 млн ₽',
+                feature: 'Окна в тихий приватный сад на кровле стилобата',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="15" width="140" height="90" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <line x1="75" y1="15" x2="75" y2="105" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="20" y1="60" x2="75" y2="60" stroke="#1E1B18" stroke-width="2"/>
+                    <text x="47" y="40" font-size="8" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">ДЕТСКАЯ</text>
+                    <text x="47" y="85" font-size="8" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНЯ</text>
+                    <text x="118" y="62" font-size="8.5" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">КУХНЯ-ГОСТИНАЯ</text>
+                </svg>`
+            },
+            {
+                id: '4-162',
+                type: '3',
+                title: 'Семейная трёхкомнатная резиденция',
+                area: '96.4 м²',
+                floor: '19 / 26 этаж',
+                corpus: 'Корпус 4 • 1-я очередь',
+                riverView: true,
+                price: '44.8 млн ₽',
+                feature: 'Мастер-блок с ванной с окном + вид на марину',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="12" width="150" height="96" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <line x1="60" y1="12" x2="60" y2="108" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="115" y1="12" x2="115" y2="108" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="15" y1="60" x2="60" y2="60" stroke="#1E1B18" stroke-width="2"/>
+                    <line x1="20" y1="12" x2="160" y2="12" stroke="#E85D04" stroke-width="4"/>
+                    <text x="38" y="38" font-size="7" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНЯ</text>
+                    <text x="38" y="85" font-size="7" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">ДЕТСКАЯ</text>
+                    <text x="88" y="60" font-size="8" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ГОСТИНАЯ</text>
+                    <text x="140" y="60" font-size="7" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">МАСТЕР</text>
+                </svg>`
+            },
+            {
+                id: '4-201',
+                type: 'penthouse',
+                title: 'Видовой пентхаус с открытой террасой',
+                area: '142.0 м²',
+                floor: '26 / 26 этаж',
+                corpus: 'Корпус 4 • 1-я очередь',
+                riverView: true,
+                price: '76.0 млн ₽',
+                feature: 'Собственная терраса 34 м² + потолки 3.9 м',
+                svgPlan: `<svg viewBox="0 0 180 120" class="w-full h-32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="15" y="32" width="150" height="76" rx="4" fill="#FFF8F0" stroke="#1E1B18" stroke-width="2.5"/>
+                    <rect x="15" y="10" width="150" height="22" rx="3" fill="#E85D04" fill-opacity="0.18" stroke="#E85D04" stroke-width="2" stroke-dasharray="4 3"/>
+                    <line x1="70" y1="32" x2="70" y2="108" stroke="#1E1B18" stroke-width="2"/>
+                    <text x="90" y="24" font-size="8" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ПАНОРАМНАЯ ТЕРРАСА 34 м²</text>
+                    <text x="42" y="72" font-size="8" font-weight="bold" fill="#1E1B18" font-family="sans-serif" text-anchor="middle">СПАЛЬНИ</text>
+                    <text x="118" y="72" font-size="8.5" font-weight="bold" fill="#E85D04" font-family="sans-serif" text-anchor="middle">ЗАЛ С КАМИНОМ</text>
+                </svg>`
+            }
+        ];
+
+        let currentRoomFilter = 'all';
+
+        function setRoomFilter(roomType) {
+            currentRoomFilter = roomType;
+            document.querySelectorAll('.room-btn').forEach(btn => {
+                if (btn.dataset.room === roomType) {
+                    btn.classList.remove('bg-brand-peach', 'text-brand-graphite');
+                    btn.classList.add('bg-brand-orange', 'text-white');
+                } else {
+                    btn.classList.remove('bg-brand-orange', 'text-white');
+                    btn.classList.add('bg-brand-peach', 'text-brand-graphite');
+                }
+            });
+            renderApartments();
+        }
+
+        function renderApartments() {
+            const onlyRiver = document.getElementById('riverViewToggle').checked;
+            const grid = document.getElementById('apartmentsGrid');
+
+            const filtered = apartmentsData.filter(apt => {
+                const matchRoom = currentRoomFilter === 'all' || apt.type === currentRoomFilter;
+                const matchRiver = !onlyRiver || apt.riverView;
+                return matchRoom && matchRiver;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full p-10 rounded-3xl bg-white border border-brand-orange/20 text-center">
+                        <p class="font-display text-2xl font-extrabold text-brand-graphite mb-2">По выбранным параметрам лоты не найдены</p>
+                        <p class="text-sm text-brand-graphite/70 mb-4">Попробуйте сбросить фильтр или уточните наличие редких планировок у менеджера.</p>
+                        <button onclick="setRoomFilter('all'); document.getElementById('riverViewToggle').checked=false; renderApartments();" class="px-5 py-2.5 rounded-xl bg-brand-orange text-white text-sm font-bold cursor-pointer">
+                            Показать все квартиры
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(apt => `
+                <div class="p-6 rounded-3xl bg-white border border-brand-orange/15 shadow-card hover:shadow-warm hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                                Доступно к бронированию
+                            </span>
+                            <span class="text-xs font-bold text-brand-graphite/50">Лот ${apt.id}</span>
+                        </div>
+
+                        <!-- Схематичная SVG-планировка -->
+                        <div class="p-4 rounded-2xl bg-brand-peach/70 border border-brand-orange/10 mb-5 flex items-center justify-center">
+                            ${apt.svgPlan}
+                        </div>
+
+                        <div class="flex items-baseline justify-between gap-2 mb-1">
+                            <h3 class="text-lg font-bold text-brand-graphite">${apt.title}</h3>
+                        </div>
+                        <p class="text-xs font-bold text-brand-orange mb-4">${apt.feature}</p>
+
+                        <div class="grid grid-cols-2 gap-y-2 text-xs text-brand-graphite/75 py-3 border-y border-brand-orange/10 mb-5">
+                            <div>Площадь: <strong class="text-brand-graphite">${apt.area}</strong></div>
+                            <div>Этаж: <strong class="text-brand-graphite">${apt.floor}</strong></div>
+                            <div class="col-span-2">${apt.corpus}</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-brand-graphite/60">Стоимость на старте</span>
+                            <span class="font-display text-2xl font-extrabold text-brand-graphite">${apt.price}</span>
+                        </div>
+                        <button onclick="openCallbackModal('Бронирование лота ${apt.id} (${apt.title}, ${apt.area})')" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-sm shadow-md shadow-brand-orange/20 transition cursor-pointer">
+                            Забронировать просмотр
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 2. Фильтрация 10 преимуществ по категориям
+        function filterFeatures(category) {
+            document.querySelectorAll('.feature-tab').forEach(tab => {
+                if (tab.dataset.cat === category) {
+                    tab.classList.remove('bg-white', 'text-brand-graphite');
+                    tab.classList.add('bg-brand-orange', 'text-white', 'shadow-md');
+                } else {
+                    tab.classList.remove('bg-brand-orange', 'text-white', 'shadow-md');
+                    tab.classList.add('bg-white', 'text-brand-graphite');
+                }
+            });
+
+            document.querySelectorAll('.feature-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Лайтбокс для 4 рекламных постеров
+        const postersData = [
+            {
+                img: 'портленд масленица.jpg',
+                badge: 'Старт продаж первой очереди',
+                title: 'ПОРТЛЕНД — У нас всё коту масленица',
+                desc: 'Наслаждайтесь каждым утром с чашкой ароматного кофе и видом на Москву-реку в вашей новой квартире.'
+            },
+            {
+                img: 'портленд крик.jpg',
+                badge: 'Старт продаж первой очереди',
+                title: 'ПОРТЛЕНД — Крик восторга',
+                desc: 'Впечатляющая голландская архитектура, собственная набережная и курортная атмосфера прямо в городе.'
+            },
+            {
+                img: 'портленд ракушка.jpg',
+                badge: 'Старт продаж первой очереди',
+                title: 'ПОРТЛЕНД — Пора менять ракушку',
+                desc: 'Переезжайте в просторную видовую квартиру с террасой, садами на крыше стилобата и собственной мариной.'
+            },
+            {
+                img: 'портленд шапка.jpg',
+                badge: 'Старт продаж первой очереди',
+                title: 'ПОРТЛЕНД — На любой вкус',
+                desc: 'Уникальные планировочные решения первой очереди: от уютных студий до семейных резиденций и пентхаусов.'
+            }
+        ];
+
+        function openLightbox(index) {
+            const p = postersData[index];
+            const modal = document.getElementById('lightboxModal');
+            const content = document.getElementById('lightboxContent');
+
+            content.innerHTML = `
+                <div class="flex flex-col">
+                    <div class="relative aspect-video w-full bg-brand-graphite overflow-hidden">
+                        <img src="${p.img}" alt="${p.title}" class="w-full h-full object-contain">
+                    </div>
+                    <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white border-t border-white/15">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-brand-orange text-xs font-bold uppercase mb-2">${p.badge}</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mb-2">${p.title}</h3>
+                            <p class="text-sm text-white/80 leading-relaxed max-w-2xl">${p.desc}</p>
+                        </div>
+                        <button onclick="closeLightbox(event, true); openCallbackModal('Консультация по акции: ${p.title}')" class="px-6 py-4 rounded-xl bg-brand-orange hover:bg-brand-terracotta text-white font-bold text-sm transition shrink-0 cursor-pointer">
+                            Выбрать квартиру
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox(event, force = false) {
+            if (force || event.target.id === 'lightboxModal') {
+                const modal = document.getElementById('lightboxModal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // 4. Модальные окна и формы
+        function openCallbackModal(titleText) {
+            const modal = document.getElementById('callbackModal');
+            document.getElementById('modalTitle').textContent = titleText || 'Заказать обратный звонок';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCallbackModal() {
+            const modal = document.getElementById('callbackModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleModalFormSubmit(e) {
+            e.preventDefault();
+            closeCallbackModal();
+            e.target.reset();
+            showSuccess('Ваша заявка принята! Персональный менеджер ЖК «Portland» перезвонит вам в течение 5 минут.');
+        }
+
+        function handleMainFormSubmit(e) {
+            e.preventDefault();
+            const visitType = e.target.querySelector('input[name="visitType"]:checked').value;
+            e.target.reset();
+            showSuccess(`Вы записаны на формат: «${visitType}». Менеджер отдела продаж свяжется с вами для подтверждения времени.`);
+        }
+
+        function showSuccess(message) {
+            document.getElementById('successMessage').textContent = message;
+            const modal = document.getElementById('successModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('successModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openDocsModal() {
+            const modal = document.getElementById('docsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDocsModal() {
+            const modal = document.getElementById('docsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 5. Мобильное меню и плавное появление при скролле
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCallbackModal();
+                closeSuccessModal();
+                closeDocsModal();
+                closeLightbox(null, true);
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderApartments();
+        });
+    </script>
+</body>
+</html>
